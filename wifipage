@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BCN WiFi Vouchers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Purchase your BCN WiFi voucher and connect seamlessly. Powered by Paystack.">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    select, button {
+      padding: 10px;
+      margin-top: 15px;
+      width: 100%;
+      font-size: 16px;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>BCN WiFi Voucher</h2>
+    <p>Select your preferred package and pay via Paystack</p>
+
+    <select id="voucher">
+      <option value="" disabled selected>Select Voucher</option>
+      <option value="15">15 Minutes – Ksh 15</option>
+      <option value="50">1 Hour – Ksh 50</option>
+      <option value="100">3 Hours – Ksh 100</option>
+      <option value="200">1 Day – Ksh 200</option>
+    </select>
+
+    <button onclick="payWithPaystack()">Buy Voucher</button>
+  </div>
+
+  <footer>
+    Developed by <strong>Bravo – The Tech Doctor</strong>
+  </footer>
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    function payWithPaystack() {
+      const voucherAmount = document.getElementById('voucher').value;
+      if (!voucherAmount) {
+        alert('Please select a voucher package.');
+        return;
+      }
+
+      let handler = PaystackPop.setup({
+        key: 'pk_live_80eb7791c7ede28115f98b9acf7bfe8c2557be94',
+        email: 'wifi@bcnnetworks.co.ke',
+        amount: voucherAmount * 100,
+        currency: 'KES',
+        callback: function(response) {
+          alert('Payment successful. Ref: ' + response.reference);
+          // TODO: Redirect or log reference to MikroTik billing script
+        },
+        onClose: function() {
+          alert('Payment cancelled.');
+        }
+      });
+      handler.openIframe();
+    }
+  </script>
+</body>
+</html>
